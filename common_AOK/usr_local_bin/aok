@@ -405,8 +405,8 @@ console_mode_change() {
                         sed -i '/^[[:space:]]*#*[[:space:]]*rc_logger=/c\rc_logger="YES"' \
                             "$f_rc_conf" || {
 
-                            error_msg "Failed to enable rc_logger in $f_rc_conf"
-                        }
+                                error_msg "Failed to enable rc_logger in $f_rc_conf"
+                            }
                     else
                         # If it wasn't present, add it
                         echo 'rc_logger="YES"' >>"$f_rc_conf"
@@ -415,8 +415,8 @@ console_mode_change() {
                         sed -i '/^[[:space:]]*#*[[:space:]]*rc_log_path=/c\rc_log_path="/var/log/rc.log"' \
                             "$f_rc_conf" || {
 
-                            error_msg "Failed to enable rc_log_path in $f_rc_conf"
-                        }
+                                error_msg "Failed to enable rc_log_path in $f_rc_conf"
+                            }
                     else
                         # If it wasn't present, add it
                         echo 'rc_log_path="/var/log/rc.log"' >>"$f_rc_conf"
@@ -445,13 +445,13 @@ console_mode_change() {
                 sed -i '/^[[:space:]]*#*[[:space:]]*rc_logger=/c\#rc_logger="NO"' \
                     "$f_rc_conf" || {
 
-                    error_msg "Failed to disable rc_logger in $f_rc_conf"
-                }
+                        error_msg "Failed to disable rc_logger in $f_rc_conf"
+                    }
                 sed -i '/^[[:space:]]*#*[[:space:]]*rc_log_path=/c\#rc_log_path="/var/log/rc.log"' \
                     "$f_rc_conf" || {
 
-                    error_msg "Failed to disable rc_log_path in $f_rc_conf"
-                }
+                        error_msg "Failed to disable rc_log_path in $f_rc_conf"
+                    }
             }
             ;;
         *)
