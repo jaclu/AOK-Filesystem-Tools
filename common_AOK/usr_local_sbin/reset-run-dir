@@ -23,6 +23,7 @@
 #  Skip this on iSH-AOK
 #
 grep -qi aok /proc/ish/version 2>/dev/null || {
+    # shellcheck disable=SC2114 # intentional removal of /run/ content
     rm /run/* -rf
     /usr/local/bin/logger reset-run-dir cleared /run
 }

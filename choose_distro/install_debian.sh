@@ -32,7 +32,7 @@ cd "$debian_download_location" || {
 #  If install was aborted and re-attempted, ensure there is no
 #  half downloaded image present.
 #
-rm "$debian_download_location"/* -f
+rm "${debian_download_location:?}/"*
 
 msg_2 "Downloading $src_image"
 #  Ensure basename for tar ball is used

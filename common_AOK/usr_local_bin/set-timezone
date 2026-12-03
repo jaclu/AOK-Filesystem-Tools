@@ -15,7 +15,7 @@ do_clear() {
     #  dialog uses an option too clear screen after an item is displayed
     #  this is only needed for whiptail
     #
-    [[ "$dialog_app" = "whiptail" ]] && clear
+    [[ "$dialog_app" == "whiptail" ]] && clear
 }
 
 check_tz_dependencies() {
@@ -29,7 +29,7 @@ check_tz_dependencies() {
     if [[ -z "$(command -v "$dlg_app")" ]]; then
         dependency="$dlg_app"
 
-        if [[ $dependency = "whiptail" ]] && [[ -f /etc/alpine-release ]]; then
+        if [[ $dependency == "whiptail" ]] && [[ -f /etc/alpine-release ]]; then
             #  In Alpine, whiptail is part of newt, correct the dependency
             dependency="newt"
         fi
@@ -73,7 +73,7 @@ main() {
     region_items=()
     while read -r name; do
         #  skip invalids
-        [[ "$name" = "right" ]] && continue
+        [[ "$name" == "right" ]] && continue
 
         region_items+=("$name" "")
     done <<<"$regions"
@@ -102,7 +102,7 @@ main() {
     done <<<"$options"
 
     menu_title="Select your timezone in\nregion: ${region}"
-    test "$region" = 'Etc' && {
+    test "$region" == 'Etc' && {
         menu_title="$menu_title\n\nPlease note POSIX and ISO use opposite signs\n"
         menu_title="${menu_title}for numerical time-zone references!\nFocus on the"
         menu_title="${menu_title} right column in this table"
@@ -126,7 +126,7 @@ main() {
     fi
 
     selected_tz="$region/$tz"
-    if [[ "$selected_tz" = "/" ]]; then
+    if [[ "$selected_tz" == "/" ]]; then
         return
     fi
 

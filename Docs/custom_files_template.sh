@@ -19,7 +19,7 @@ file_list=(
 #
 #  Modify depending on which device this is deployed to
 #
-if [[ "$(hostname)" = "JacPad" ]]; then
+if [[ "$(hostname)" == "JacPad" ]]; then
     file_list+=(
         /iCloud/deploy/files/jacpad/ssh_host_dsa_key /etc/ssh/ssh_host_dsa_key root:
     )

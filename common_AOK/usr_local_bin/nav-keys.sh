@@ -46,7 +46,7 @@ tmux_mod_arrow() {
 }
 
 tmux_esc_prefix() {
-    if [[ "$sequence" = " " ]]; then
+    if [[ "$sequence" == " " ]]; then
         echo "Do not use a nav-key work-arround"
         return
     fi
