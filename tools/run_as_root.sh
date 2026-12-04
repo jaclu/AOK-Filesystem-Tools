@@ -43,7 +43,8 @@ app="$0"
 # shellcheck source=/dev/null
 . "$AOK_DIR/tools/preserve_env.sh"
 
-if [ "$(whoami)" != "root" ]; then
+_s=$(id -u)
+if [ "$_s" != 0 ]; then
     #  shellcheck disable=SC2154
     if [ -z "$hide_run_as_root" ]; then
         echo "Executing $app as root"
