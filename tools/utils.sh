@@ -1,6 +1,6 @@
 #!/bin/sh
 # This is sourced. Fake bang-path to help editors and linters
-#  shellcheck disable=SC2034,SC2154
+#  shellcheck disable=SC2034,SC2154,SC2312
 #
 #  Part of https://github.com/jaclu/AOK-Filesystem-Tools
 #
