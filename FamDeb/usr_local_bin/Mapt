@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Copyright (c) 2021-2024: Jacob.Lundqvist@gmail.com
+# Copyright (c) 2021-2026: Jacob.Lundqvist@gmail.com
 # License: MIT
 #
 # Part of https://github.com/jaclu/helpful-scripts
@@ -66,7 +66,9 @@ apt_task() {
 prog_name=$(basename "$0")
 
 # but ofcourse you do sysadmin as a regular user in Termux
-if [ "$(uname -o)" != "Android" ] && [ "$(whoami)" != "root" ]; then
+_s=$(uname -o)
+n_id=$(id -u)
+if [ "$_s" != "Android" ] && [ "$n_id" != 0 ]; then
     echo "Executing $prog_name as root"
 
     sudo "$0" "$@"
@@ -100,6 +102,7 @@ fi
 #
 #  Any pending purges?
 #
+# shellcheck disable=SC2312 # intentional
 purge_candidates="$(dpkg -l | grep '^rc' | awk '{print $2}')"
 if [ -n "$purge_candidates" ]; then
     echo
